@@ -339,6 +339,8 @@ async function gauntlet(prompt: string, models: string[], effort: Effort, trials
     answer = trial.revised;
   }
 
-  const final = await check("checks the answer", { prompt, answers: [...said.values()] }, answer);
+  // Checked against everything it could fairly draw on: the opening answers, and the objections that landed.
+  const landed = held.flatMap((t) => t.objections.filter((o) => (o.lands ?? 0) > 0.5).map((o) => o.text!));
+  const final = await check("checks the answer", { prompt, answers: [...said.values(), ...landed] }, answer);
   return { opening, heats, champion, trials: held, final };
 }
