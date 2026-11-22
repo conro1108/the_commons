@@ -140,9 +140,9 @@ const checks = (c: Checked) => `<span class="checks">${Object.entries(c.checks).
 
 function answer(a: Answer, o: { picked?: boolean; odds?: number; out?: boolean } = {}) {
   const meta = [
-    a.sound !== undefined && `sound ${odds(a.sound)}`,
-    a.agrees !== undefined && `with most ${odds(a.agrees)}`,
-    o.odds !== undefined && `best ${odds(o.odds)}`,
+    a.sound !== undefined && `<span>sound</span>${odds(a.sound)}`,
+    a.agrees !== undefined && `<span>with most</span>${odds(a.agrees)}`,
+    o.odds !== undefined && `<span>best</span>${odds(o.odds)}`,
   ].filter(Boolean).join("");
   const struck = !a.text || (a.sound !== undefined && a.sound <= 0.5);
   return `<div class="ans${o.picked ? " picked" : ""}${struck ? " struck" : ""}${o.out ? " out" : ""}" style="--c:${who(a.model).colour}">
@@ -193,8 +193,8 @@ function gauntlet(r: any) {
     const objs = (t.objections as any[]).map((o) => {
       const nothing = o.text && !o.letter;
       const tags = [
-        o.lands !== undefined && `lands? ${odds(o.lands)}`,
-        o.met !== undefined && `met? ${odds(o.met)}`,
+        o.lands !== undefined && `<span>lands?</span>${odds(o.lands)}`,
+        o.met !== undefined && `<span>met?</span>${odds(o.met)}`,
       ].filter(Boolean).join("");
       return `<div class="obj${o.lands > 0.5 ? " lands" : ""}${nothing || !o.text ? " quiet" : ""}" style="--c:${who(o.model).colour}">
         <div class="ans-head">${named(o.model)}${o.letter ? ` <span class="dim">objection ${o.letter}</span>` : ""}</div>
@@ -204,7 +204,8 @@ function gauntlet(r: any) {
     }).join("");
     const landed = t.objections.filter((o: any) => o.lands > 0.5).length;
     const after = t.revised === undefined
-      ? `<p class="then">${landed ? "" : `${named("typesafe-ai/jev")} finds no objection lands → it stands`}</p>`
+      ? `<p class="then">${t.error ? `${named(r.champion)} couldn't answer them <span class="problem">(${esc(t.error)})</span> → it stands as it was`
+          : landed ? "" : `${named("typesafe-ai/jev")} finds no objection lands → it stands`}</p>`
       : `<p class="then">${named(r.champion)} answers the ${landed} that landed; ${named("typesafe-ai/jev")}: worse than before? <b>${t.worse > 0.5 ? "yes" : "no"}</b> ${odds(t.worse, true)}
           → keeps the ${t.kept === "after" ? "revision" : "original"}</p>
          <details><summary>The revision</summary><div class="md">${md(t.revised)}</div></details>`;
@@ -286,7 +287,7 @@ export const FLOW_STYLE = `
   #dev .obj.lands { border-color: #b5404f; border-top-color: var(--c); }
   #dev .ans-head { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
   #dev .crown { margin-left: auto; font-size: 10px; font-weight: bold; text-transform: uppercase; letter-spacing: .06em; background: #402e3a; color: #ffe9a8; padding: 0 5px; }
-  #dev .ans-meta { display: flex; flex-direction: column; font-size: 12px; color: #7a6a8a; margin: 2px 0 4px; }
+  #dev .ans-meta { display: grid; grid-template-columns: max-content 1fr; gap: 0 6px; align-items: center; font-size: 12px; color: #7a6a8a; margin: 2px 0 4px; }
   #dev .clamp { max-height: 9.5em; overflow: hidden; cursor: pointer; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
   #dev .clamp.open { max-height: none; -webkit-mask-image: none; mask-image: none; }
   #dev .draft { padding: 6px 10px; border-left: 3px solid #3d7a3a; background: #fffaf0; margin-bottom: 8px; }

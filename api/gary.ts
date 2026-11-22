@@ -61,7 +61,7 @@ export function ask<const Q extends Record<string, Experimental_DecisionQuestion
 }
 
 /** A model writes prose from an input (sent as JSON; a string goes as it is): the scribe, unless another's named. */
-export function write(step: string, o: { model?: string; reasoning: "none" | "low" | "medium" | "high" | "xhigh"; system: string; prompt: object | string; maxOutputTokens: number }) {
+export function write(step: string, o: { model?: string; reasoning: "none" | "low" | "medium" | "high" | "xhigh"; system: string; prompt: object | string; maxOutputTokens: number; abortSignal?: AbortSignal }) {
   const model = o.model ?? SCRIBE;
   return minuted(
     step, model, { system: o.system, prompt: o.prompt },

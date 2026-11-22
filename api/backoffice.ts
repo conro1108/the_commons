@@ -148,6 +148,8 @@ const FINAL_CHECKS = {
   narrates: "Does the final answer talk about the answers, who gave them, or how it was put together, rather than just answering?",
 } as const;
 const LETTERS = "ABCDEFGH";
+// A member slower than this sits the step out, so one straggler can't run the whole thing past the function's limit.
+const LIMIT = 75_000;
 const NOTHING = /^nothing to add\.?$/i;
 
 type Picked = { choice: string; probabilities?: Record<string, number> };
@@ -158,7 +160,7 @@ export type Checked = { text: string; checks: Record<string, number>; problems: 
 export type Round = { round: number; answers: Answer[]; best: string | null; odds: Record<string, number>; split: number | null };
 export type Heat = { a: string; b: string | null; winner: string; odds: Record<string, number> };
 export type Objection = { model: string; text: string | null; error?: string; letter?: string; lands?: number; met?: number };
-export type Trial = { round: number; answer: string; objections: Objection[]; revised?: string; worse?: number; kept?: "before" | "after" };
+export type Trial = { round: number; answer: string; objections: Objection[]; revised?: string; worse?: number; kept?: "before" | "after"; error?: string };
 
 async function squad(b: Omit<Body, "what">) {
   const prompt = (b.prompt ?? "").trim().slice(0, 4000);
@@ -187,7 +189,7 @@ function answerAll(step: string, prompt: string, models: string[], effort: Effor
     const others = before.filter((a, j) => j !== i && a.text).map((a) => a.text);
     try {
       const { text } = await gary.write(step, {
-        model, reasoning: effort, maxOutputTokens: 8000, // reasoning counts against it
+        model, reasoning: effort, maxOutputTokens: 8000, abortSignal: AbortSignal.timeout(LIMIT), // reasoning counts against it
         system: yours ? AGAIN : ANSWER,
         prompt: yours ? { prompt, yours, others } : prompt,
       });
@@ -301,7 +303,7 @@ async function gauntlet(prompt: string, models: string[], effort: Effort, trials
     const objections = await Promise.all(beaten.map(async (model): Promise<Objection> => {
       try {
         const { text } = await gary.write(`objects, trial ${r}`, {
-          model, reasoning: effort, system: OBJECT, maxOutputTokens: 6000, prompt: { prompt, yours: said.get(model), answer },
+          model, reasoning: effort, system: OBJECT, maxOutputTokens: 6000, abortSignal: AbortSignal.timeout(LIMIT), prompt: { prompt, yours: said.get(model), answer },
         });
         return { model, text: text.trim() || null };
       } catch (e) {
@@ -321,10 +323,16 @@ async function gauntlet(prompt: string, models: string[], effort: Effort, trials
     const landed = stood.filter((o) => o.lands! > 0.5);
     if (!landed.length) break;
 
-    const { text } = await gary.write(`revises, trial ${r}`, {
-      model: champion, reasoning: effort, system: REVISE, maxOutputTokens: 8000, prompt: { prompt, yours: answer, objections: landed.map((o) => o.text) },
-    });
-    trial.revised = text.trim();
+    try {
+      const { text } = await gary.write(`revises, trial ${r}`, {
+        model: champion, reasoning: effort, system: REVISE, maxOutputTokens: 8000, abortSignal: AbortSignal.timeout(LIMIT),
+        prompt: { prompt, yours: answer, objections: landed.map((o) => o.text) },
+      });
+      trial.revised = text.trim();
+    } catch (e) {
+      trial.error = String(e); // it stands as it was
+      break;
+    }
     const { answers: weighed } = (await gary.ask(`weighs the revision, trial ${r}`,
       { prompt, before: answer, objections: Object.fromEntries(landed.map((o) => [o.letter!, o.text!])), after: trial.revised }, {
         ...Object.fromEntries(landed.map((o) => [`met_${o.letter}`, {
