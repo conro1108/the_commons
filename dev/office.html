@@ -1,0 +1,24 @@
+<!doctype html>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>the commons — the back office, replayed</title>
+<style>
+  /* index.html's paper and type, as the back office leans on them. */
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: #1b2622; color: #402e3a; font: 14px/1.45 ui-monospace, monospace; }
+  h1 { font-size: 16px; margin: 0; }
+  h2 { font-size: 13px; margin: 0 0 6px; text-transform: uppercase; letter-spacing: .06em; }
+  h3 { font-size: 11px; margin: 0 0 4px; text-transform: uppercase; letter-spacing: .06em; color: #7a6a8a; }
+  p { margin: 6px 0; } q { font-style: italic; } [hidden] { display: none !important; }
+  .stamp { display: inline-block; font-weight: bold; text-transform: uppercase; font-size: 12px; border: 2px solid currentColor; padding: 0 5px; transform: rotate(-2deg); margin: 4px 0; }
+  .approved, .conditional { color: #3d7a3a; } .committee, .pending { color: #b07a1e; } .denied, .refused, .lost { color: #b5404f; }
+  textarea { width: 100%; font: inherit; padding: 6px; border: 2px solid #402e3a; background: #fbf4dc; resize: vertical; }
+  button { font: inherit; font-weight: bold; margin-top: 6px; padding: 4px 10px; border: 2px solid #402e3a; background: #ffe9a8; color: inherit; cursor: pointer; box-shadow: 2px 2px 0 #402e3a; }
+  .problem { color: #b5404f; }
+  .paper { position: absolute; background: #fffdf3; border: 2px solid #402e3a; box-shadow: 3px 3px 0 #402e3a; padding: 10px 12px; }
+  .close { position: absolute; top: 2px; right: 4px; margin: 0; padding: 0 6px; border: 0; background: none; box-shadow: none; font-size: 16px; color: #7a6a8a; }
+  #runs { color: #e8f0e0; padding: 16px; max-width: 360px; }
+  #runs a { color: #ffe9a8; display: block; margin: 4px 0; }
+</style>
+<div id="runs"></div>
+<script type="module" src="./office.ts"></script>

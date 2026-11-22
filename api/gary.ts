@@ -23,23 +23,24 @@ import { LIBRARY, MATERIALS, closest } from "../src/library.ts";
 import { spritePng } from "../src/png.ts";
 import { changeUse, isFitting, norm, scheduled, vary, type Addition, type Fate, type Fitting, type Schedule, type Where, useOf } from "../src/schedule.ts";
 
-const JUDGE = "typesafe-ai/jev";
-const SCRIBE = "anthropic/claude-haiku-5.5";
+export const JUDGE = "typesafe-ai/jev";
+export const SCRIBE = "anthropic/claude-haiku-5.5";
 const CAREFUL_THINKING = "high"; // the clerk's second go, once the first has been sent back. Haiku throughout: Sonnet cost more than everything else together
 const DRAW_THINKING = "high"; // drawing is spatial and off the hot path. xhigh was ~40s a draft, minutes with retries
 const LOOK_THINKING = "high"; // looking it over, rendered
 const LIGHT_THINKING = "medium"; // short prose, but some thought keeps it on the facts
 
 // Run inside transcript.run() (the back office does), every model call is
-// written down as it's made: who it went to, what was sent, what came back.
+// written down as it's made: who it went to, what was sent, what came back,
+// when it started (t, epoch ms) and how long it took.
 // Everywhere else nothing is kept.
-export interface Call { step: string; model: string; sent: unknown; got?: unknown; reasoning?: string; ms?: number; error?: string }
+export interface Call { step: string; model: string; sent: unknown; got?: unknown; reasoning?: string; t?: number; ms?: number; error?: string }
 export const transcript = new AsyncLocalStorage<Call[]>();
 
 async function minuted<T>(step: string, model: string, sent: unknown, call: () => Promise<T>, got: (r: T) => Pick<Call, "got" | "reasoning">) {
   const calls = transcript.getStore();
   if (!calls) return call();
-  const c: Call = { step, model, sent };
+  const c: Call = { step, model, sent, t: Date.now() };
   calls.push(c);
   const t = performance.now();
   try {
@@ -55,16 +56,16 @@ async function minuted<T>(step: string, model: string, sent: unknown, call: () =
 }
 
 /** Jev, asked typed questions about a state. */
-function ask<const Q extends Record<string, Experimental_DecisionQuestion>>(step: string, state: Experimental_DecisionState, questions: Q) {
+export function ask<const Q extends Record<string, Experimental_DecisionQuestion>>(step: string, state: Experimental_DecisionState, questions: Q) {
   return minuted(step, JUDGE, { state, questions }, () => decide({ model: JUDGE, state, questions }), (r) => ({ got: r.answers }));
 }
 
-/** A model writes prose from an input: the scribe, unless another's named. */
-function write(step: string, o: { model?: string; reasoning: "none" | "low" | "medium" | "high" | "xhigh"; system: string; prompt: object; maxOutputTokens: number }) {
+/** A model writes prose from an input (sent as JSON; a string goes as it is): the scribe, unless another's named. */
+export function write(step: string, o: { model?: string; reasoning: "none" | "low" | "medium" | "high" | "xhigh"; system: string; prompt: object | string; maxOutputTokens: number }) {
   const model = o.model ?? SCRIBE;
   return minuted(
     step, model, { system: o.system, prompt: o.prompt },
-    () => generateText({ ...o, model, prompt: JSON.stringify(o.prompt) }),
+    () => generateText({ ...o, model, prompt: typeof o.prompt === "string" ? o.prompt : JSON.stringify(o.prompt) }),
     (r) => ({ got: r.text, reasoning: r.reasoningText }),
   );
 }
@@ -2026,7 +2027,7 @@ export async function driftOf(db: Db, filing: number, asOf?: string) {
 // the same paper. A holder answers on their own what's-on board: tomorrow's
 // paper reads it, so the story moves.
 
-const EDITOR = "anthropic/claude-sonnet-5.5"; // one call a day, and the one place the writing is the whole point
+export const EDITOR = "anthropic/claude-sonnet-5.5"; // one call a day, and the one place the writing is the whole point
 
 const GAZETTE = `You write the Commons Gazette, the daily paper of the Commons: a shared patch of land whose plots people have filed to build on. Gary administers it from a hut on the Green; it's a job, and he's tired. Also resident, and not on anybody's permit: a goose, the ducks on the pond, the bees, a mole.
 

@@ -30,7 +30,9 @@ Most files open with a comment saying what they own; read it before grepping.
 | His rounds against the schedule: questions, red tags, the pound, lawful by time | `src/letter.ts`; the round in `api/gary.ts` ("the letter"), timings `keep_tags()` in `db/logic.sql` |
 | The gazette: what happened between places each day | written in `api/gary.ts` ("the gazette"), sent by `send_gazette()` in `db/logic.sql`; shown from `src/main.ts` ("The gazette"); what an item leaves standing on its plot `src/marks.ts`; try one unprinted: `POST /api/backoffice {"what":"gazette"}` |
 | Logging in by name | `api/door.ts` |
-| The back office (hold the notice board 3s) | `src/backoffice.ts`, `api/backoffice.ts` |
+| The back office (hold the notice board 3s, or `/?office=squad`): its tabs and desks | `src/backoffice.ts`, `api/backoffice.ts` |
+| The squad: any prompt to every vendor, Jev running it as a round table or a gauntlet | `api/backoffice.ts` ("the squad") |
+| How a back office run is drawn: the timeline, call cards, the squad's flows, model colours | `src/flow.ts`; offline `dev/office.html`, replaying `dev/runs.json` |
 | The committee acted out, when summoned from the board or ticked in the back office | `src/chamber.ts`; offline `dev/chamber.html` |
 | Tables | `db/tables.sql` |
 | Policies, triggers, queue, cron, the plots' rows | `db/logic.sql` |

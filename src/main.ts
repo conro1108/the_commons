@@ -2172,6 +2172,9 @@ canvas.addEventListener("pointerdown", (e) => {
     backoffice(selected ?? 1);
   }, 3000);
 });
+// ?office opens it at once, for working on it; ?office=squad (a tab) opens it there.
+const office = new URLSearchParams(location.search).get("office");
+if (office !== null) void import("./backoffice.ts").then(({ backoffice }) => backoffice(selected ?? 1, office || undefined));
 for (const ev of ["pointerup", "pointercancel", "pointerleave"]) {
   canvas.addEventListener(ev, () => {
     clearTimeout(holding);
