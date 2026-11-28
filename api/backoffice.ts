@@ -164,6 +164,8 @@ const NOTHING = /^nothing to add\.?$/i;
 type Picked = { choice: string; probabilities?: Record<string, number> };
 type Odds = { probability: number };
 type Effort = "low" | "high";
+/** Qwen thinks a good deal longer than the rest at the same setting, so it gets a notch less. */
+const effortFor = (model: string, e: Effort) => (model.startsWith("alibaba/qwen") && e === "high" ? "medium" : e);
 export type Answer = { model: string; text: string | null; error?: string; letter?: string; sound?: number; agrees?: number };
 export type Checked = { text: string; checks: Record<string, number>; problems: string[] };
 export type Round = { round: number; answers: Answer[]; best: string | null; odds: Record<string, number>; split: number | null };
@@ -199,7 +201,7 @@ function answerAll(step: string, prompt: string, models: string[], effort: Effor
     const others = before.filter((a, j) => j !== i && a.text).map((a) => a.text);
     try {
       const { text } = await gary.write(step, {
-        model, reasoning: effort, maxOutputTokens: 8000, abortSignal: time.signal(30_000), // reasoning counts against it
+        model, reasoning: effortFor(model, effort), maxOutputTokens: 8000, abortSignal: time.signal(30_000), // reasoning counts against it
         system: yours ? AGAIN : ANSWER,
         prompt: yours ? { prompt, yours, others } : prompt,
       });
@@ -313,7 +315,7 @@ async function gauntlet(prompt: string, models: string[], effort: Effort, trials
     const objections = await Promise.all(beaten.map(async (model): Promise<Objection> => {
       try {
         const { text } = await gary.write(`objects, trial ${r}`, {
-          model, reasoning: effort, system: OBJECT, maxOutputTokens: 6000, abortSignal: time.signal(40_000), prompt: { prompt, yours: said.get(model), answer },
+          model, reasoning: effortFor(model, effort), system: OBJECT, maxOutputTokens: 6000, abortSignal: time.signal(40_000), prompt: { prompt, yours: said.get(model), answer },
         });
         return { model, text: text.trim() || null };
       } catch (e) {
@@ -335,7 +337,7 @@ async function gauntlet(prompt: string, models: string[], effort: Effort, trials
 
     try {
       const { text } = await gary.write(`revises, trial ${r}`, {
-        model: champion, reasoning: effort, system: REVISE, maxOutputTokens: 8000, abortSignal: time.signal(10_000),
+        model: champion, reasoning: effortFor(champion, effort), system: REVISE, maxOutputTokens: 8000, abortSignal: time.signal(10_000),
         prompt: { prompt, yours: answer, objections: landed.map((o) => o.text) },
       });
       trial.revised = text.trim();
