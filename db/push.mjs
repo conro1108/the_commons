@@ -24,7 +24,7 @@ function loadEnv() {
   } catch {
     // CI has no ~/projects; it passes the same two vars as repo secrets.
     if (process.env.SUPABASE_ACCESS_TOKEN) return process.env;
-    die(`missing ${ENV_FILE} — see the Shared Supabase section of ~/projects/CLAUDE.md`);
+    die(`missing ${ENV_FILE} — see the Shared Supabase section of ~/projects/AGENTS.md`);
   }
   const env = {};
   for (const line of raw.split("\n")) {

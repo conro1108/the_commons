@@ -43,6 +43,6 @@ The paperwork is deep enough; what it governs is what's thin.
 - **Vercel:** Functions in `api/` for anything with AI or the secret key;
   models through the AI Gateway.
 - **Deploy:** pushing to `main` deploys the app. CI reruns `db/logic.sql`
-  on `db/**` changes. `db/tables.sql` is never rerun (see CLAUDE.md).
+  on `db/**` changes. `db/tables.sql` is never rerun (see AGENTS.md).
 
 Phase checklists from earlier work are in `plans/`.

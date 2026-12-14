@@ -2,7 +2,7 @@
 
 Slice D of plans/building-and-enforcement-slices.md. Resume from the first unticked step.
 
-- [x] 1. Read the design, slices, CLAUDE.md, and the code (gary.ts audit, logic.sql cron, main.ts presence, closeup/render).
+- [x] 1. Read the design, slices, AGENTS.md, and the code (gary.ts audit, logic.sql cron, main.ts presence, closeup/render).
 - [x] 2. Schema: `db/alters/4-letter.sql` (tags table), folded into `db/tables.sql`.
 - [x] 3. `db/logic.sql` section: tag policies, answer trigger -> desk, `on_schedule()`, `add_fitting()`, `reclaim()`, `send_rounds()` (daily), `keep_tags()` (hourly: lawful, overdue, unanswered), cron.
 - [x] 4. `src/letter.ts`: Tag type, open/overdue helpers, question wording, red tag + questionnaire pixel art, card HTML.
@@ -14,7 +14,7 @@ Slice D of plans/building-and-enforcement-slices.md. Resume from the first untic
 - [x] 10. `src/main.ts` section: tags state + realtime, "Gary's here" when present, questionnaire on the door, red tag card, the pound at the hut. Section `// --- the letter` before the field channel. Hooks elsewhere in main.ts: imports, regroup (drops impounded, counts pound), renderCard + renderBuildInfo (letterFor + wireLetter; card form selector now `form:not(.answer)`), focusScene (tags, reclaim ghost), pointerdown/up (`reclaim:` tool), both draw() calls, map click on the hut, channel `.on(tags)`, start (loadLetter), summon (also summonRounds), renderAll (renderPound). CSS block in index.html.
 - [x] 11. Dev: `dev/letter.html` (cards, no network), `?letter=1` on dev/plot and dev/map. Checked by headless Chrome screenshots: map tags got an ink outline to show; questionnaire is a pinned sheet on a stake left of the plot sign.
 - [x] 12. Test: one, `explainedBy()` (generous; unfit explains nothing) in test/gary.test.ts.
-- [x] 13. `npm run build` + `npm test` pass; CLAUDE.md map row + gotcha (on_schedule twin of scheduled()); final commit. Done.
+- [x] 13. `npm run build` + `npm test` pass; AGENTS.md map row + gotcha (on_schedule twin of scheduled()); final commit. Done.
 
 ## Notes
 

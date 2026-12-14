@@ -1,4 +1,4 @@
-# CLAUDE.md
+# AGENTS.md
 
 The Commons: a shared multiplayer patch of land, administered with enormous
 seriousness by Gary. See `PLAN.md`.

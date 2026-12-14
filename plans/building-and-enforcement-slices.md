@@ -36,7 +36,7 @@ Filings granted before this have `schedule: null` and are held to nothing:
 - Make it visible without the network: a `dev/*.html` page or a query param
   on an existing one.
 - `npm run build` and `npm test` pass. Tests only for flows that would
-  visibly break (see ~/projects/CLAUDE.md); most slices earn none.
+  visibly break (see ~/projects/AGENTS.md); most slices earn none.
 - Finish with a short note: what's done, what you stubbed, any schema you
   added, and anything another slice needs to know.
 

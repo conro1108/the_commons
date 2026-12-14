@@ -2,7 +2,7 @@
 
 Resume from the first unticked step. Notes say what was decided and touched.
 
-- [x] 1. Read the design, slices, CLAUDE.md; plan. No new columns needed (filings.shell exists), so no db/alters file unless that changes.
+- [x] 1. Read the design, slices, AGENTS.md; plan. No new columns needed (filings.shell exists), so no db/alters file unless that changes.
 - [x] 2. `src/shell.ts`: materials, paints, what the schedule allows (null schedule = building, default timber; 'none' = no tool), footprint checks, door side from the gate, default windows. Added optional `kind` to `Shell` in schedule.ts (missing = building).
 - [x] 3. `src/shell.ts`: draw a building up close: material walls, roof by proportion (gable E-W, gable N-S, hipped), door, windows, sign with a 3x5 font (two lines, else a squiggle), a built-out porch for side doors, a peek of porch roof for back doors. Cached per shell+look.
 - [x] 4. `src/shell.ts`: enclosure (fence ring, gate on the door side, gateposts, sign on a post) and `shellMini` for the map at a pixel per cell.
