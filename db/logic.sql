@@ -355,7 +355,7 @@ begin
       else
         if m.read_ct > 5 then perform pgmq.set_vt('the_commons_gary', m.msg_id, 3600); end if;
         perform net.http_post(
-          url := 'https://the-commons-eosin.vercel.app/api/gary',
+          url := 'https://commons.connorrowe.dev/api/gary',
           body := jsonb_build_object('appeal', a.id),
           headers := jsonb_build_object('Content-Type', 'application/json',
                                         'Authorization', 'Bearer ' || secret),
@@ -370,7 +370,7 @@ begin
         perform pgmq.delete('the_commons_gary', m.msg_id);
       else
         perform net.http_post(
-          url := 'https://the-commons-eosin.vercel.app/api/gary',
+          url := 'https://commons.connorrowe.dev/api/gary',
           body := jsonb_build_object('item', (m.message->>'item')::bigint),
           headers := jsonb_build_object('Content-Type', 'application/json',
                                         'Authorization', 'Bearer ' || secret),
@@ -385,7 +385,7 @@ begin
         perform pgmq.delete('the_commons_gary', m.msg_id);
       else
         perform net.http_post(
-          url := 'https://the-commons-eosin.vercel.app/api/gary',
+          url := 'https://commons.connorrowe.dev/api/gary',
           body := jsonb_build_object('sign', (m.message->>'sign')::bigint),
           headers := jsonb_build_object('Content-Type', 'application/json',
                                         'Authorization', 'Bearer ' || secret),
@@ -405,7 +405,7 @@ begin
     else
       if m.read_ct > 5 then perform pgmq.set_vt('the_commons_gary', m.msg_id, 3600); end if;
       perform net.http_post(
-        url := 'https://the-commons-eosin.vercel.app/api/gary',
+        url := 'https://commons.connorrowe.dev/api/gary',
         body := jsonb_build_object('id', f.id),
         headers := jsonb_build_object('Content-Type', 'application/json',
                                       'Authorization', 'Bearer ' || secret),
@@ -437,7 +437,7 @@ begin
   loop
     n := n + 1;
     perform net.http_post(
-      url := 'https://the-commons-eosin.vercel.app/api/gary',
+      url := 'https://commons.connorrowe.dev/api/gary',
       body := jsonb_build_object('inspect', f.id),
       headers := jsonb_build_object('Content-Type', 'application/json',
                                     'Authorization', 'Bearer ' || secret),
@@ -472,7 +472,7 @@ begin
   loop
     n := n + 1;
     perform net.http_post(
-      url := 'https://the-commons-eosin.vercel.app/api/gary',
+      url := 'https://commons.connorrowe.dev/api/gary',
       body := jsonb_build_object('audit', f.id),
       headers := jsonb_build_object('Content-Type', 'application/json',
                                     'Authorization', 'Bearer ' || secret),
@@ -511,7 +511,7 @@ begin
   loop
     n := n + 1;
     perform net.http_post(
-      url := 'https://the-commons-eosin.vercel.app/api/gary',
+      url := 'https://commons.connorrowe.dev/api/gary',
       body := item,
       headers := jsonb_build_object('Content-Type', 'application/json',
                                     'Authorization', 'Bearer ' || secret),
@@ -612,7 +612,7 @@ begin
     else
       if m.read_ct > 5 then perform pgmq.set_vt('the_commons_variations', m.msg_id, 3600); end if;
       perform net.http_post(
-        url := 'https://the-commons-eosin.vercel.app/api/gary',
+        url := 'https://commons.connorrowe.dev/api/gary',
         body := jsonb_build_object('variation', v.id),
         headers := jsonb_build_object('Content-Type', 'application/json',
                                       'Authorization', 'Bearer ' || secret),
@@ -635,7 +635,7 @@ begin
   for v in select id from the_commons.variations where status = 'committee' loop
     n := n + 1;
     perform net.http_post(
-      url := 'https://the-commons-eosin.vercel.app/api/gary',
+      url := 'https://commons.connorrowe.dev/api/gary',
       body := jsonb_build_object('committee_variation', v.id),
       headers := jsonb_build_object('Content-Type', 'application/json',
                                     'Authorization', 'Bearer ' || secret),
@@ -669,7 +669,7 @@ begin
   loop
     n := n + 1;
     perform net.http_post(
-      url := 'https://the-commons-eosin.vercel.app/api/gary',
+      url := 'https://commons.connorrowe.dev/api/gary',
       body := item,
       headers := jsonb_build_object('Content-Type', 'application/json',
                                     'Authorization', 'Bearer ' || secret),
@@ -723,7 +723,7 @@ begin
   select decrypted_secret into secret from vault.decrypted_secrets where name = 'the_commons_gary';
   if secret is null then return; end if;
   perform net.http_post(
-    url := 'https://the-commons-eosin.vercel.app/api/gary',
+    url := 'https://commons.connorrowe.dev/api/gary',
     body := body,
     headers := jsonb_build_object('Content-Type', 'application/json', 'Authorization', 'Bearer ' || secret),
     timeout_milliseconds := 30000);
@@ -1047,7 +1047,7 @@ begin
   loop
     n := n + 1;
     perform net.http_post(
-      url := 'https://the-commons-eosin.vercel.app/api/gary',
+      url := 'https://commons.connorrowe.dev/api/gary',
       body := jsonb_build_object('reading', f.id),
       headers := jsonb_build_object('Content-Type', 'application/json',
                                     'Authorization', 'Bearer ' || secret),
@@ -1089,7 +1089,7 @@ begin
     select body from n union all select body from v
   loop
     perform net.http_post(
-      url := 'https://the-commons-eosin.vercel.app/api/gary',
+      url := 'https://commons.connorrowe.dev/api/gary',
       body := m.body,
       headers := jsonb_build_object('Content-Type', 'application/json',
                                     'Authorization', 'Bearer ' || secret),
@@ -1283,7 +1283,7 @@ begin
   select decrypted_secret into secret from vault.decrypted_secrets where name = 'the_commons_gary';
   if secret is null then return 0; end if;
   perform net.http_post(
-    url := 'https://the-commons-eosin.vercel.app/api/gary',
+    url := 'https://commons.connorrowe.dev/api/gary',
     body := jsonb_build_object('gazette', true),
     headers := jsonb_build_object('Content-Type', 'application/json',
                                   'Authorization', 'Bearer ' || secret),
